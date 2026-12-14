@@ -1,0 +1,1267 @@
+<p><style>
+    /* Reset e Base HIG (Sistema de 8pt) */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: #ffffff;
+        color: #1d1d1f;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra de Filtros */
+    .filtros-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        max-width: 1200px;
+        margin: 32px auto 16px auto;
+        padding: 0 24px;
+    }
+
+    .filtro-button {
+        min-height: 40px;
+        padding: 8px 18px;
+        border: 1.5px solid #031247;
+        border-radius: 999px;
+        background-color: #ffffff;
+        color: #031247;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .filtro-button:hover,
+    .filtro-button.active {
+        background-color: #031247;
+        color: #ffffff;
+    }
+
+    /* Container Flexbox de 3 Colunas */
+    .cards-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        justify-content: flex-start;
+        max-width: 1200px;
+        margin: 24px auto 48px auto;
+        padding: 0 24px;
+    }
+
+    /* Card Individual (1/3 da largura menos o gap) */
+    .card {
+        display: none;
+        flex-direction: column;
+        flex: 0 1 calc(33.333% - 16px);
+        background-color: #f5f5f7;
+        padding: 24px;
+        border-radius: 16px;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.3s ease;
+    }
+
+    .card.is-visible {
+        display: flex;
+        animation: fadeInCard 0.4s ease forwards;
+    }
+
+    @keyframes fadeInCard {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Responsividade para Tablets e Smartphones */
+    @media (max-width: 992px) {
+        .card {
+            flex: 0 1 calc(50% - 12px);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .card {
+            flex: 0 1 100%;
+        }
+    }
+
+    /* Cabeçalho do Card (Campus, Nível, Número) */
+    .vinculo-data {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    /* Tags de Campus */
+    .campus-tag {
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .benfica { color: #ede9fe; background-color: #8b5cf6; }
+    .pici { color: #f0fdfa; background-color: #14b8a6; }
+    .porangabucu { color: #f7fee7; background-color: #84cc16; }
+    .sobral { color: #fefce8; background-color: #eab308; }
+    .quixada { color: #fff7ed; background-color: #f97316; }
+    .crateus { color: #fef2f2; background-color: #ef4444; }
+    .russas { color: #f0fdf4; background-color: #22c55e; }
+    .itapaje { color: #fdf2f8; background-color: #ec4899; }
+    .labomar { color: #f0fdfa; background-color: #0ea5e9; }
+
+    .nivel-tecnico {
+        color: #2558b0;
+        background-color: #c3e1f7;
+        font-weight: 700;
+        font-size: 0.85rem;
+        padding: 4px 10px;
+        border-radius: 6px;
+        white-space: nowrap;
+    }
+
+    .nivel-superior {
+        color: #ce7a11;
+        background-color: #f7e490;
+        font-weight: 700;
+        font-size: 0.85rem;
+        padding: 4px 10px;
+        border-radius: 6px;
+        white-space: nowrap;
+    }
+
+    .num-vaga {
+        color: #6e6e73;
+        background-color: #e8e8ed;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 6px;
+        white-space: nowrap;
+    }
+
+    /* Tipografia Interna do Card */
+    .card h2.vaga {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1d1d1f;
+        line-height: 1.3;
+        margin-bottom: 8px;
+    }
+
+    .card h3 {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #424245;
+        line-height: 1.4;
+        margin-bottom: 8px;
+    }
+
+    .local-troca {
+        margin-bottom: 16px;
+    }
+
+    .local-troca p {
+        color: #6e6e73;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+    }
+
+    .local-vagas {
+        margin-bottom: 24px;
+        padding: 4px 12px;
+        color: #6e6e73;
+        border: 1px solid #86868b;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        width: fit-content;
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+
+    /* Área de Ações fixada no rodapé do Card */
+    .card-actions {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .details-button,
+    .edital-button {
+        min-height: 44px;
+        width: 100%;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.25s ease;
+    }
+
+    .details-button {
+        background-color: transparent;
+        color: #031247;
+        border: 1.5px solid #031247;
+    }
+
+    .details-button:hover {
+        background-color: #031247;
+        color: #ffffff;
+    }
+
+    .edital-button {
+        background-color: transparent;
+        color: #b58500;
+        border: 1.5px solid #c79305;
+    }
+
+    .edital-button:hover {
+        background-color: #ffb900;
+        border-color: #ffb900;
+        color: #031247;
+    }
+
+    /* Sentinela e Indicador de Scroll */
+    #scrollSentinel {
+        width: 100%;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #86868b;
+        font-size: 0.9rem;
+        margin-bottom: 40px;
+    }
+
+    /* Overlay e Modal ocupando 100% da viewport */
+    .overlay {
+        display: none;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: none !important;
+        margin: 0 !important;
+        background-color: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 99999 !important;
+        padding: 16px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .overlay.active {
+        display: flex !important;
+    }
+
+    .popup-box {
+        background-color: #ffffff;
+        padding: 32px;
+        border-radius: 18px;
+        width: 100%;
+        max-width: 620px;
+        max-height: 88vh;
+        overflow-y: auto;
+        position: relative;
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    }
+
+    .close-popup {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background-color: #f5f5f7;
+        color: #1d1d1f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.9rem;
+        cursor: pointer;
+        border: none;
+        transition: background-color 0.2s ease;
+    }
+
+    .close-popup:hover {
+        background-color: #e8e8ed;
+    }
+
+    .popup-box h2 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #1d1d1f;
+    }
+
+    .popup-box h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin: 20px 0 8px 0;
+        color: #1d1d1f;
+    }
+
+    .popup-box p {
+        font-size: 0.95rem;
+        color: #3a3a3c;
+        margin-bottom: 8px;
+    }
+
+    .competencias-flex {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+    }
+
+    .competencias {
+        padding: 6px 12px;
+        border: 1px solid #031247;
+        color: #031247;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 0 !important;
+    }
+
+    .popup-box .edital-button {
+        margin-top: 24px;
+    }
+</style></p>
+<div class="filtros-container"><button class="filtro-button active" data-filtro="todos">Todos</button> <button class="filtro-button" data-filtro="pici">Pici</button> <button class="filtro-button" data-filtro="porangabucu">Porangabuçu</button> <button class="filtro-button" data-filtro="sobral">Sobral</button> <button class="filtro-button" data-filtro="quixada">Quixadá</button> <button class="filtro-button" data-filtro="crateus">Crateús</button> <button class="filtro-button" data-filtro="russas">Russas</button> <button class="filtro-button" data-filtro="itapaje">Itapajé</button> <button class="filtro-button" data-filtro="labomar">Labomar</button> <button class="filtro-button" data-filtro="benfica">Benfica</button></div>
+<div id="cardsContainer" class="cards-container"><!-- VAGA 1 -->
+<div class="card" data-campus="quixada">
+<div class="vinculo-data">
+<p class="campus-tag quixada">Quixadá</p>
+<div class="nivel-tecnico">Nível D</div>
+<div class="num-vaga">Nº 1</div>
+</div>
+<h2 class="vaga">Assistente em administração</h2>
+<h3>Diretoria do Campus</h3>
+<div class="local-troca">
+<p>Campus da UFC em Quixadá</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay1')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<!-- VAGA 2 -->
+<div class="card" data-campus="pici">
+<div class="vinculo-data">
+<p class="campus-tag pici">Pici</p>
+<div class="nivel-tecnico">Nível D</div>
+<div class="num-vaga">Nº 2</div>
+</div>
+<h2 class="vaga">Assistente em Administração</h2>
+<h3>Curso de Física Noturno Licenciatura</h3>
+<div class="local-troca">
+<p>Centro de Ciências</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay2')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<!-- VAGA 3 -->
+<div class="card" data-campus="pici">
+<div class="vinculo-data">
+<p class="campus-tag pici">Pici</p>
+<div class="nivel-tecnico">Nível D</div>
+<div class="num-vaga">Nº 3</div>
+</div>
+<h2 class="vaga">Assistente em Administração</h2>
+<h3>Departamento de Física</h3>
+<div class="local-troca">
+<p>Centro de Ciências</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay3')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<!-- VAGA 4 -->
+<div class="card" data-campus="pici">
+<div class="vinculo-data">
+<p class="campus-tag pici">Pici</p>
+<div class="nivel-tecnico">Nível D</div>
+<div class="num-vaga">Nº 4</div>
+</div>
+<h2 class="vaga">Assistente em Administração</h2>
+<h3>Secretaria Administrativa</h3>
+<div class="local-troca">
+<p>Centro de Tecnologia</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay4')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<!-- VAGA 5 -->
+<div class="card" data-campus="porangabucu">
+<div class="vinculo-data">
+<p class="campus-tag porangabucu">Porangabuçu</p>
+<div class="nivel-tecnico">Nível D</div>
+<div class="num-vaga">Nº 5</div>
+</div>
+<h2 class="vaga">Assistente em Administração</h2>
+<h3>Departamento de Farmácia</h3>
+<div class="local-troca">
+<p>Faculdade de Farmácia, Odontologia e Enfermagem</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay5')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<!-- VAGA 6 -->
+<div class="card" data-campus="benfica">
+<div class="vinculo-data">
+<p class="campus-tag benfica">Benfica</p>
+<div class="nivel-tecnico">Nível D</div>
+<div class="num-vaga">Nº 6</div>
+</div>
+<h2 class="vaga">Assistente em Administração</h2>
+<h3>Coordenação do Curso de Graduação em Filosofia</h3>
+<div class="local-troca">
+<p>Instituto de Filosofia &amp; Estudos Clássicos</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay6')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<!-- VAGA 7 -->
+<div class="card" data-campus="benfica">
+<div class="vinculo-data">
+<p class="campus-tag benfica">Benfica</p>
+<div class="nivel-tecnico">Nível D</div>
+<div class="num-vaga">Nº 7</div>
+</div>
+<h2 class="vaga">Assistente em Administração</h2>
+<h3>Coordenação do Programa de Pós-Graduação em Filosofia</h3>
+<div class="local-troca">
+<p>Instituto de Filosofia &amp; Estudos Clássicos</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay7')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<!-- VAGA 8 -->
+<div class="card" data-campus="labomar">
+<div class="vinculo-data">
+<p class="campus-tag labomar">Labomar</p>
+<div class="nivel-tecnico">Nível D</div>
+<div class="num-vaga">Nº 8</div>
+</div>
+<h2 class="vaga">Assistente em Administração</h2>
+<h3>Biblioteca Dr. Rui Simões de Menezes (LABOMAR)</h3>
+<div class="local-troca">
+<p>Sistema de Bibliotecas</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay8')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<!-- VAGA 9 -->
+<div class="card" data-campus="pici">
+<div class="vinculo-data">
+<p class="campus-tag pici">Pici</p>
+<div class="nivel-tecnico">Nível D</div>
+<div class="num-vaga">Nº 9</div>
+</div>
+<h2 class="vaga">Assistente em Administração</h2>
+<h3>Coordenadoria de Gestão do Acervo e Representação da Informação</h3>
+<div class="local-troca">
+<p>Sistema de Bibliotecas</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay9')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<!-- VAGA 10 -->
+<div class="card" data-campus="crateus">
+<div class="vinculo-data">
+<p class="campus-tag crateus">Crateús</p>
+<div class="nivel-tecnico">Nível D</div>
+<div class="num-vaga">Nº 10</div>
+</div>
+<h2 class="vaga">Engenheiro Civil</h2>
+<h3>Campus da UFC em Crateús</h3>
+<div class="local-troca">
+<p>Campus da UFC em Crateús</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay10')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<!-- VAGA 11 -->
+<div class="card" data-campus="benfica">
+<div class="vinculo-data">
+<p class="campus-tag benfica">Benfica</p>
+<div class="nivel-tecnico">Nível D</div>
+<div class="num-vaga">Nº 11</div>
+</div>
+<h2 class="vaga">Engenheiro Civil</h2>
+<h3>Divisão de Gestão de Imóveis</h3>
+<div class="local-troca">
+<p>Pró-Reitoria de Planejamento e Administração</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay11')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<!-- VAGA 12 -->
+<div class="card" data-campus="pici">
+<div class="vinculo-data">
+<p class="campus-tag pici">Pici</p>
+<div class="nivel-tecnico">Nível D</div>
+<div class="num-vaga">Nº 12</div>
+</div>
+<h2 class="vaga">Engenheiro Civil</h2>
+<h3>Divisão de Obras</h3>
+<div class="local-troca">
+<p>Superintendência de Infraestrutura</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay12')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<!-- VAGA 13 -->
+<div class="card" data-campus="benfica">
+<div class="vinculo-data">
+<p class="campus-tag benfica">Benfica</p>
+<div class="nivel-tecnico">Nível D</div>
+<div class="num-vaga">Nº 13</div>
+</div>
+<h2 class="vaga">Psicólogo</h2>
+<h3>Divisão de Apoio Psicossocial</h3>
+<div class="local-troca">
+<p>Pró-Reitoria de Gestão de Pessoas</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay13')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<!-- VAGA 14 -->
+<div class="card" data-campus="pici">
+<div class="vinculo-data">
+<p class="campus-tag pici">Pici</p>
+<div class="nivel-superior">Nível E</div>
+<div class="num-vaga">Nº 14</div>
+</div>
+<h2 class="vaga">Técnico em Assuntos Educacionais</h2>
+<h3>Comissão Própria de Avaliação</h3>
+<div class="local-troca">
+<p>Comissão Própria de Avaliação</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay14')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<!-- VAGA 15 -->
+<div class="card" data-campus="benfica">
+<div class="vinculo-data">
+<p class="campus-tag benfica">Benfica</p>
+<div class="nivel-superior">Nível E</div>
+<div class="num-vaga">Nº 15</div>
+</div>
+<h2 class="vaga">Técnico em Assuntos Educacionais</h2>
+<h3>Museu de Arte da UFC</h3>
+<div class="local-troca">
+<p>Pró-Reitoria de Cultura</p>
+</div>
+<div class="local-vagas">
+<p>Vagas: 01</p>
+</div>
+<div class="card-actions"><button class="details-button" onclick="abrirPopup('overlay15')">Ver Perfil da Vaga</button> <a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+</div>
+<!-- Sentinela para detecção do scroll do mouse -->
+<div id="scrollSentinel">&nbsp;</div>
+<!-- MODAIS (1 a 15) -->
+<div id="overlay1" class="overlay" onclick="fecharSeClicarFora(event, 'overlay1')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay1')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 08:00 às 12:00 e 13:00 às 17:00</p>
+<p><strong>Endereço da subunidade:</strong> Av. José de Freitas Queiroz, 5003, bairro Cedro, Quixadá, Ceará</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Não</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>Planejar, orientar e executar atividades pertinentes à Administração em seus vários segmentos, dando suporte administrativo e técnico à chefia da unidade e promovendo contato com os diversos setores da entidade e terceiros.</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">ATENDIMENTO AO PÚBLICO</p>
+<p class="competencias">GESTÃO DE DOCUMENTOS</p>
+<p class="competencias">EDITOR DE TEXTO</p>
+<p class="competencias">FERRAMENTAS DE APRESENTAÇÃO</p>
+<p class="competencias">PLANILHA ELETRÔNICA</p>
+<p class="competencias">SISTEMA SEI</p>
+<p class="competencias">REDAÇÃO OFICIAL</p>
+</div>
+<h4>Outras</h4>
+<p>O servidor irá atuar no Núcleo de Inovação e Empreendedorismo - Inove.</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<div id="overlay2" class="overlay" onclick="fecharSeClicarFora(event, 'overlay2')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay2')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 9:00 às 12:00 e 13:00 às 18:00</p>
+<p><strong>Endereço da subunidade:</strong> Rua Campus do Pici, S/N - Bloco 922</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Sim - PGD Parcial (Híbrido)</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>Expedição de documentos oficiais, atendimento presencial na coordenação do curso, elaboração e tramitação de processos eletrônicos, solicitação de materiais, análise de atividades complementares, processos de matrícula, trancamento de matrícula total e parcial, análise de processos via sipag, analisar processos de regime especial, ajustes no PPC e distribuição da disciplinas semestralmente. Além de acompanhamento de reuniões e elaboração de atas.</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">ATENDIMENTO AO PÚBLICO</p>
+<p class="competencias">GESTÃO DE DOCUMENTOS</p>
+<p class="competencias">EDITOR DE TEXTO</p>
+<p class="competencias">PLANILHA ELETRÔNICA</p>
+<p class="competencias">SISTEMA E-MEC</p>
+<p class="competencias">SISTEMA ENADE</p>
+<p class="competencias">SISTEMA SEI</p>
+<p class="competencias">SISTEMA SI3</p>
+<p class="competencias">REDAÇÃO OFICIAL</p>
+</div>
+<h4>Outras</h4>
+<p>-</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<div id="overlay3" class="overlay" onclick="fecharSeClicarFora(event, 'overlay3')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay3')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 08:00 às 12:00 e 13:00 às 17:00</p>
+<p><strong>Endereço da subunidade:</strong> Rua Campus do Pici, S/N - Bloco 922</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Sim - PGD Parcial (Híbrido)</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>Expedição de documentos oficiais; elaboração e tramitação de processos eletrônicos; atendimento ao público; solicitação e recebimento de materiais e equipamentos; inventário de bens patrimoniais; organização de documentos físicos; requisição e acompanhamento de manutenção predial e de equipamentos; convocação e acompanhamento de reuniões e elaboração de atas.</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">ATENDIMENTO AO PÚBLICO</p>
+<p class="competencias">GESTÃO DE DOCUMENTOS</p>
+<p class="competencias">EDITOR DE TEXTO</p>
+<p class="competencias">PLANILHA ELETRÔNICA</p>
+<p class="competencias">SISTEMA SEI</p>
+<p class="competencias">SISTEMA SI3</p>
+<p class="competencias">REDAÇÃO OFICIAL</p>
+</div>
+<h4>Outras</h4>
+<p>-</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<div id="overlay4" class="overlay" onclick="fecharSeClicarFora(event, 'overlay4')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay4')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 08:00 às 12:00 e 13:00 às 17:00</p>
+<p><strong>Endereço da subunidade:</strong> Bloco 710, Campus do Pici, Avenida Mister Hull, s/n, Pici, Fortaleza, CE, CEP 60455-760</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Sim - PGD Presencial</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>Prestar apoio técnico-administrativo à Direção do Centro de Tecnologia; organizar expedientes, documentos e processos; elaborar e tramitar ofícios, atas e relatórios; apoiar reuniões e colegiados; utilizar sistemas institucionais e outras ferramentas digitais (site, SI3, SEI, e-mail, agenda eletrônica, Power BI, Bizagi Modeler, entre outros); orientar docentes, servidores TAE e discentes em procedimentos; apoiar eventos acadêmicos e exercer outras atividades compatíveis com o cargo.</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">ATENDIMENTO AO PÚBLICO</p>
+<p class="competencias">ESTATÍSTICA BÁSICA</p>
+<p class="competencias">GESTÃO DE DOCUMENTOS</p>
+<p class="competencias">EDITOR DE TEXTO</p>
+<p class="competencias">FERRAMENTAS DE APRESENTAÇÃO</p>
+<p class="competencias">PLANILHA ELETRÔNICA</p>
+<p class="competencias">POWER BI</p>
+<p class="competencias">SISTEMA SIAPE</p>
+<p class="competencias">SISTEMA SEI</p>
+<p class="competencias">SISTEMA SI3</p>
+<p class="competencias">SISTEMA SOUGOV</p>
+<p class="competencias">LEGISLAÇÃO - LICITAÇÕES E CONTRATOS</p>
+<p class="competencias">REDAÇÃO OFICIAL</p>
+</div>
+<h4>Outras</h4>
+<p>Domínio da redação oficial e comunicação clara; conhecimento de normas administrativas e acadêmicas da UFC; uso de sistemas institucionais e ferramentas de escritório; organização e cumprimento de prazos; proatividade e solução de problemas; trabalho em equipe e bom relacionamento interpessoal; ética, sigilo e responsabilidade; flexibilidade para lidar com múltiplas demandas.</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<div id="overlay5" class="overlay" onclick="fecharSeClicarFora(event, 'overlay5')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay5')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 08:00 às 12:00 e 13:00 às 17:00</p>
+<p><strong>Endereço da subunidade:</strong> Rua Pastor Sanuel Munguba, 1210</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Sim - PGD Presencial</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>Organizar, agendar e participar secretariando as reuniões; Despachar e assessorar com a chefia; Elaborar, atas, ofícios, portarias, declarações, editais,atribuir, consultar, abrir, processos no SEI; Auxiliar Docentes, TEAs e alunos; Requisição de materiais no SIADS; Receber e distribuir insumos; Auxiliar em todas as demandas de patrimônio; Receber solicitar serviços de manutenção à Prefeitura;Gerenciar a reserva de salas de aulas e auditório</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">GESTÃO DE DOCUMENTOS</p>
+<p class="competencias">SISTEMA SIAPE</p>
+<p class="competencias">SISTEMA SEI</p>
+<p class="competencias">SISTEMA SOUGOV</p>
+</div>
+<h4>Outras</h4>
+<p>-</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<div id="overlay6" class="overlay" onclick="fecharSeClicarFora(event, 'overlay6')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay6')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 12h às 16h; intervalo entre 16h e 17h; 17h às 21h</p>
+<p><strong>Endereço da subunidade:</strong> Av. da Universidade, 2932 - Benfica, Fortaleza - CE, 60020-181</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Não</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>Prestar apoio administrativo e acadêmico à Coordenação do Curso de graduação em Filosofia do IFEC, incluindo acompanhamento de processos institucionais, elaboração de documentos oficiais, gestão de agendas, organização de reuniões e eventos, elaboração de atas, atendimento ao público e articulação com setores da Universidade. Auxiliar no planejamento e na execução das atividades da unidade, assegurando a eficiência dos procedimentos.</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">ATENDIMENTO AO PÚBLICO</p>
+<p class="competencias">ESTATÍSTICA BÁSICA</p>
+<p class="competencias">GESTÃO DE DOCUMENTOS</p>
+<p class="competencias">PLANILHA ELETRÔNICA</p>
+<p class="competencias">SISTEMA SEI</p>
+<p class="competencias">SISTEMA SI3</p>
+<p class="competencias">REDAÇÃO OFICIAL</p>
+</div>
+<h4>Outras</h4>
+<p>A coordenação do Curso de Graduação em Filosofia integrará uma nova subnuidade, a "Coordenação dos Cursos de graduação - IFEC".</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<div id="overlay7" class="overlay" onclick="fecharSeClicarFora(event, 'overlay7')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay7')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 08h às 12h; intervalo de 12h às 13h; 13h às 17h</p>
+<p><strong>Endereço da subunidade:</strong> Av. da Universidade, 2932 - Benfica, Fortaleza - CE, 60020-181</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Não</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>Prestar apoio administrativo e acadêmico à coordenação do Programa de Pós-graduação em Filosofia do IFEC, incluindo acompanhamento de processos institucionais, elaboração de documentos oficiais, gestão de agendas, organização de reuniões e eventos, elaboração de atas, atendimento ao público e articulação com setores da Universidade. Auxiliar no planejamento e na execução das atividades da unidade, assegurando a eficiência dos procedimentos.</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">ATENDIMENTO AO PÚBLICO</p>
+<p class="competencias">GESTÃO DE DOCUMENTOS</p>
+<p class="competencias">EDITOR DE TEXTO</p>
+<p class="competencias">PLANILHA ELETRÔNICA</p>
+<p class="competencias">SISTEMA SEI</p>
+<p class="competencias">SISTEMA SI3</p>
+<p class="competencias">REDAÇÃO OFICIAL</p>
+</div>
+<h4>Outras</h4>
+<p>O Programa de Pós-graduação em Filosofia (acadêmico) irá, a partir de 2027.1, uma subnuidade intitulada "Coordenação de pós-graduação em Filosofia - IFEC", a qual contará também com o Programa de Pós-graduação profissional em Filosofia do instituto. Assim, o Tae irá atuar junto a esta nova subnuidade.</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<div id="overlay8" class="overlay" onclick="fecharSeClicarFora(event, 'overlay8')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay8')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 08:00 às 12:00 e de 13:00 às 17:00</p>
+<p><strong>Endereço da subunidade:</strong> Av. da Abolição, 3207 CEP 60165-081 Fortaleza CE</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Sim - PGD Parcial (Híbrido)</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>Dar suporte administrativo e técnico nas áreas de recursos humanos, administração, finanças e logística; atender usuários, fornecendo e recebendo informações; tratar de documentos variados, cumprindo todo o procedimento necessário referente aos mesmos; preparar relatórios e planilhas; executar serviços áreas de escritório. Assessorar nas atividades de ensino, pesquisa e extensão.</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">ATENDIMENTO AO PÚBLICO</p>
+<p class="competencias">GESTÃO DE DOCUMENTOS</p>
+<p class="competencias">EDITOR DE TEXTO</p>
+<p class="competencias">PLANILHA ELETRÔNICA</p>
+<p class="competencias">SISTEMA SEI</p>
+<p class="competencias">SISTEMA SI3</p>
+<p class="competencias">REDAÇÃO OFICIAL</p>
+</div>
+<h4>Outras</h4>
+<p>-</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<div id="overlay9" class="overlay" onclick="fecharSeClicarFora(event, 'overlay9')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay9')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 08:00 às 12:00 e de 13:00 às 17:00</p>
+<p><strong>Endereço da subunidade:</strong> Campus do Pici, s/n, bloco 308 (2º andar) CEP 60440-970 Fortaleza Ceará Brasil</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Sim - PGD Parcial (Híbrido)</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>Dar suporte administrativo e técnico nas áreas de recursos humanos, administração, finanças e logística; atender usuários, fornecendo e recebendo informações; tratar de documentos variados, cumprindo todo o procedimento necessário referente aos mesmos; preparar relatórios e planilhas; executar serviços áreas de escritório. Assessorar nas atividades de ensino, pesquisa e extensão.</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">ATENDIMENTO AO PÚBLICO</p>
+<p class="competencias">GESTÃO DE DOCUMENTOS</p>
+<p class="competencias">EDITOR DE TEXTO</p>
+<p class="competencias">PLANILHA ELETRÔNICA</p>
+<p class="competencias">SISTEMA SEI</p>
+<p class="competencias">SISTEMA SI3</p>
+<p class="competencias">REDAÇÃO OFICIAL</p>
+</div>
+<h4>Outras</h4>
+<p>-</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<div id="overlay10" class="overlay" onclick="fecharSeClicarFora(event, 'overlay10')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay10')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 08:00 às 12:00 e 13:00 às 17:00</p>
+<p><strong>Endereço da subunidade:</strong> Avenida Professora Machadinha Lima, S/N, Príncipe Imperial, Crateús-CE, CEP 63708-825</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Sim - PGD Parcial (Híbrido)</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>Gerenciar e fiscalizar contratos, obras e serviços de manutenção predial e de equipamentos do campus. Elaborar e atualizar projetos técnicos, laudos, vistorias e normas operacionais, promovendo eficiência hídrica, energética e gestão ambiental e de resíduos. Conduzir ações de governança, gestão de processos, riscos e qualidade, visando o cumprimento das metas do PDI e a melhoria dos indicadores de infraestrutura dos cursos, além de integrar comissões e apoiar a chefia imediata.</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">ATENDIMENTO AO PÚBLICO</p>
+<p class="competencias">ESTATÍSTICA BÁSICA</p>
+<p class="competencias">GESTÃO DE DOCUMENTOS</p>
+<p class="competencias">EDITOR DE TEXTO</p>
+<p class="competencias">FERRAMENTAS DE APRESENTAÇÃO</p>
+<p class="competencias">PLANILHA ELETRÔNICA</p>
+<p class="competencias">POWER BI</p>
+<p class="competencias">SISTEMA SEI</p>
+<p class="competencias">SISTEMA SOUGOV</p>
+<p class="competencias">LEGISLAÇÃO - LICITAÇÕES E CONTRATOS</p>
+</div>
+<h4>Outras</h4>
+<p>-</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<div id="overlay11" class="overlay" onclick="fecharSeClicarFora(event, 'overlay11')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay11')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 08:00 às 12:00 e 13:00 às 17:00</p>
+<p><strong>Endereço da subunidade:</strong> Rua Paulino Nogueira, 315, bloco 2 térreo</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Sim - PGD Parcial (Híbrido)</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>Realizar vistorias e inspeções; elaborar laudos e relatórios técnicos; executar levantamentos cadastrais e topográficos; elaborar plantas e memoriais descritivos; analisar registros e cadastros imobiliários; instruir processos de regularização e averbação; realizar avaliação e reavaliação de imóveis; elaborar estudos de viabilidade; analisar condições construtivas e urbanísticas; subsidiar contratações, fiscalizar serviços e atualizar cadastros patrimoniais.</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">ESTATÍSTICA BÁSICA</p>
+<p class="competencias">GESTÃO DE DOCUMENTOS</p>
+<p class="competencias">EDITOR DE TEXTO</p>
+<p class="competencias">FERRAMENTAS DE APRESENTAÇÃO</p>
+<p class="competencias">PLANILHA ELETRÔNICA</p>
+<p class="competencias">POWER BI</p>
+<p class="competencias">SISTEMA SEI</p>
+<p class="competencias">REDAÇÃO OFICIAL</p>
+</div>
+<h4>Outras</h4>
+<p>Outros conhecimentos desejáveis: Conhecimento em regularização imobiliária e fundiária; Conhecimento em registros públicos e procedimentos de averbação, retificação e atualização de matrículas imobiliárias; Domínio de ferramentas de desenho técnico, como AutoCAD, e de modelagem e visualização de projetos;</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<div id="overlay12" class="overlay" onclick="fecharSeClicarFora(event, 'overlay12')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay12')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 08H ÀS 12H - 13H ÀS 17H</p>
+<p><strong>Endereço da subunidade:</strong> Bl.301 - Superintendência de Infraestrutura, Campus do Pici</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Sim - PGD Parcial (Híbrido)</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>Elaborar, analisar, desenvolver, acompanhar, executar, fiscalizar e gerenciar projetos, obras e serviços de engenharia civil; realizar estudos de viabilidade, sondagens, levantamentos, avaliações de bens, vistorias, inspeções e perícias; elaborar e analisar orçamentos, especificações, cronogramas e documentos técnicos; acompanhar contratos, medições, aditivos e reajustes; emitir laudos, pareceres e relatórios; prestar consultoria e assessoramento técnico.</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">GESTÃO DE DOCUMENTOS</p>
+<p class="competencias">EDITOR DE TEXTO</p>
+<p class="competencias">PLANILHA ELETRÔNICA</p>
+<p class="competencias">SISTEMA SEI</p>
+</div>
+<h4>Outras</h4>
+<p>Conhecimento em metodologia de avaliação, normas ABNT e elaboração de laudos, pode representar diferencial.</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<div id="overlay13" class="overlay" onclick="fecharSeClicarFora(event, 'overlay13')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay13')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 08:00 às 12:00 e 13:00 às 17:00</p>
+<p><strong>Endereço da subunidade:</strong> Rua Paulino Nogueira, 315, bloco II, altos. Bairro Benfica. Fortaleza-CE.</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Sim - PGD Parcial (Híbrido)</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>Atividades educativas de promoção à saúde no trabalho; atendimentos psicológicos individuais e grupais preventivos; atividades coletivas do programa saúde e bem-estar no trabalho; orientações e encaminhamentos relacionados à saúde mental e trabalho a servidores e gestores; atividades relacionadas aos processos periciais (produção de relatórios para compor processos periciais); participação em comissões, análise de dados em saúde para o planejamento das ações em saúde do trabalhador.</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">ATENDIMENTO AO PÚBLICO</p>
+<p class="competencias">EDITOR DE TEXTO</p>
+<p class="competencias">FERRAMENTAS DE APRESENTAÇÃO</p>
+<p class="competencias">PLANILHA ELETRÔNICA</p>
+<p class="competencias">SISTEMA SEI</p>
+</div>
+<h4>Outras</h4>
+<p>Disponibilidade para se capacitar em sistema de saúde da Unidade SIASS, Ferramentas do Google (email, drive, meet, agenda), Redação de documentos psicológicos, Trabalho em equipe, Desenvolvimento de ações externa nos demais campis da UFC, Capacidade de realizar atendimentos presenciais e online, Comunicação e proatividade, Dialogar com demais setores que prestam atendimento aos servidores e estabelecer parcerias e canais de comunicação para uma atuação integrada e compartilhada.</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<div id="overlay14" class="overlay" onclick="fecharSeClicarFora(event, 'overlay14')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay14')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 08:00 às 12:00 e 13:00 às 17:00</p>
+<p><strong>Endereço da subunidade:</strong> Campus do Pici, s/n Bloco 334 (Condomínio de Empreendedorismo e Inovação 4º andar), Fortaleza-CE</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Sim - PGD Parcial (Híbrido)</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>O servidor desenvolverá atividades técnico-pedagógicas, administrativas e de assessoramento na CPA/UFC, conforme as diretrizes do SINAES. Atuará no planejamento e execução da avaliação institucional, elaboração de instrumentos avaliativos, coleta e análise de dados, produção de relatórios, acompanhamento das avaliações da graduação e pós-graduação, divulgação das ações da CPA e assessoramento à Presidência, visando ao aperfeiçoamento da autoavaliação institucional.</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">ATENDIMENTO AO PÚBLICO</p>
+<p class="competencias">GESTÃO DE DOCUMENTOS</p>
+<p class="competencias">SISTEMA SEI</p>
+</div>
+<h4>Outras</h4>
+<p>-</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<div id="overlay15" class="overlay" onclick="fecharSeClicarFora(event, 'overlay15')">
+<div class="popup-box"><button class="close-popup" onclick="fecharPopup('overlay15')">✕</button>
+<h2>Detalhes da Vaga</h2>
+<p><strong>Horário de trabalho:</strong> 08:00 às 12:00 e 13:00 às 17:00</p>
+<p><strong>Endereço da subunidade:</strong> Avenida da Universidade, 2854 - Benfica. Fortaleza/CE 60.020-181</p>
+<p><strong>Adesão ao Programa de Gestão e Desempenho:</strong> Sim - PGD Parcial (Híbrido)</p>
+<h4>Atividades a serem desenvolvidas</h4>
+<p>Coordenar, planejar, executar e avaliar programas e projetos educativos e culturais; organizar visitas mediadas e atendimento a grupos; desenvolver cursos, oficinas e atividades formativas; orientar e formar bolsistas-educadores do Núcleo Educativo; elaborar, executar e monitorar o Projeto Político-Pedagógico do MAUC; produzir materiais didáticos, projetos e relatórios; promover ações inclusivas e acessíveis; articular parcerias institucionais e acompanhar indicadores das ações educativas.</p>
+<h4>Competências desejáveis</h4>
+<div class="competencias-flex">
+<p class="competencias">ATENDIMENTO AO PÚBLICO</p>
+<p class="competencias">GESTÃO DE DOCUMENTOS</p>
+<p class="competencias">EDITOR DE TEXTO</p>
+<p class="competencias">FERRAMENTAS DE APRESENTAÇÃO</p>
+<p class="competencias">PLANILHA ELETRÔNICA</p>
+<p class="competencias">SISTEMA SEI</p>
+<p class="competencias">SISTEMA SI3</p>
+<p class="competencias">SISTEMA SOUGOV</p>
+<p class="competencias">LINGUAGEM BRASILEIRA DE SINAIS (LIBRAS)</p>
+<p class="competencias">REDAÇÃO OFICIAL</p>
+</div>
+<h4>Outras</h4>
+<p>-</p>
+<a class="edital-button" href="https://forms.gle/NXtJKZx1us5DozVr7" target="_blank" rel="noopener">Inscrever-se</a></div>
+</div>
+<p><script>
+        const ITENS_INICIAIS = 6;
+        const ITENS_POR_SCROLL = 3;
+
+        let filtroAtual = 'todos';
+        let quantidadeVisivel = ITENS_INICIAIS;
+
+        const todosCards = Array.from(document.querySelectorAll('.card'));
+        const botoesFiltro = document.querySelectorAll('.filtro-button');
+        const sentinela = document.getElementById('scrollSentinel');
+
+        function obterCardsFiltrados() {
+            if (filtroAtual === 'todos') return todosCards;
+            return todosCards.filter(card => card.dataset.campus === filtroAtual);
+        }
+
+        function renderizarCards() {
+            const filtrados = obterCardsFiltrados();
+
+            todosCards.forEach(card => card.classList.remove('is-visible'));
+
+            const paraExibir = filtrados.slice(0, quantidadeVisivel);
+            paraExibir.forEach(card => card.classList.add('is-visible'));
+
+            if (filtrados.length === 0) {
+                sentinela.textContent = 'Nenhuma vaga encontrada para este campus.';
+            } else if (quantidadeVisivel < filtrados.length) {
+                sentinela.textContent = 'Role para carregar mais vagas...';
+            } else {
+                sentinela.textContent = '';
+            }
+        }
+
+        function carregarMaisCards() {
+            const filtrados = obterCardsFiltrados();
+            if (quantidadeVisivel < filtrados.length) {
+                quantidadeVisivel += ITENS_POR_SCROLL;
+                renderizarCards();
+            }
+        }
+
+        botoesFiltro.forEach(botao => {
+            botao.addEventListener('click', () => {
+                botoesFiltro.forEach(b => b.classList.remove('active'));
+                botao.classList.add('active');
+
+                filtroAtual = botao.dataset.filtro;
+                quantidadeVisivel = ITENS_INICIAIS;
+                renderizarCards();
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                carregarMaisCards();
+            }
+        }, {
+            rootMargin: '120px'
+        });
+
+        observer.observe(sentinela);
+
+        // Controle dos Modais
+        function abrirPopup(id) {
+            const overlay = document.getElementById(id);
+            if (overlay) {
+                if (overlay.parentElement !== document.body) {
+                    document.body.appendChild(overlay);
+                }
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function fecharPopup(id) {
+            const overlay = document.getElementById(id);
+            if (overlay) {
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function fecharSeClicarFora(event, id) {
+            if (event.target.id === id) {
+                fecharPopup(id);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.overlay.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Fallback caso o CMS remova os atributos onclick
+        document.querySelectorAll('.card .details-button').forEach((btn, index) => {
+            if (!btn.getAttribute('onclick')) {
+                btn.addEventListener('click', () => abrirPopup('overlay' + (index + 1)));
+            }
+        });
+
+        document.querySelectorAll('.overlay').forEach((overlay) => {
+            if (!overlay.getAttribute('onclick')) {
+                overlay.addEventListener('click', (event) => fecharSeClicarFora(event, overlay.id));
+            }
+            const closeBtn = overlay.querySelector('.close-popup');
+            if (closeBtn && !closeBtn.getAttribute('onclick')) {
+                closeBtn.addEventListener('click', () => fecharPopup(overlay.id));
+            }
+        });
+
+        renderizarCards();
+    </script> <style>
+    .floating-button {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      background-color: #25d366;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      z-index: 1000;
+      transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+      /* Animação de entrada: bounce + fade in */
+      animation: entrar 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+                 pulsar 2.5s ease-in-out 0.6s infinite;
+    }
+
+    .floating-button:hover {
+      background-color: #1dbb58;
+      transform: scale(1.15);
+      animation-play-state: paused; /* pausa o pulse durante o hover */
+    }
+
+    /* Ícone do botão */
+    .floating-button img {
+      width: 35px;
+      height: 35px;
+    }
+
+    /* Entrada com bounce */
+    @keyframes entrar {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.15);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Pulse sutil para chamar atenção no idle */
+    @keyframes pulsar {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+      }
+      50% {
+        transform: scale(1.08);
+        box-shadow: 0px 4px 16px rgba(37, 211, 102, 0.45);
+      }
+    }
+  </style></p>
+<!-- Botão flutuante -->
+<p><a class="floating-button" title="Fale com a Central" href="https://wa.me/558533667877/" target="_blank" rel="noopener"> <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="Ícone do WhatsApp"> </a> <style>
+  .progep-wrapper {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 820px;
+    margin: 40px auto;
+    padding: 0 20px;
+    color: #091844;
+    box-sizing: border-box;
+  }
+
+  /* Bloco 1: Card Cinza */
+  .progep-card-vagas {
+    background-color: #f6f7f9;
+    border-radius: 16px;
+    padding: 44px 28px;
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .progep-card-vagas h2 {
+    margin: 0 0 12px 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #091844;
+    letter-spacing: -0.02em;
+  }
+
+  .progep-card-vagas p {
+    margin: 0 0 32px 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #1e293b;
+  }
+
+  .progep-card-vagas p strong {
+    color: #091844;
+    font-weight: 700;
+  }
+
+  /* Espaçamento e alinhamento dos botões */
+  .progep-btn-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px; /* Espaçamento confortável entre os botões */
+    flex-wrap: wrap;
+  }
+
+  .progep-btn {
+    display: inline-block;
+    background-color: #091844;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px 26px;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .progep-btn:hover {
+    background-color: #13296b;
+    transform: translateY(-1px);
+  }
+
+  /* Bloco 2: Card com Borda */
+  .progep-card-feedback {
+    max-width: 600px;
+    margin: 0 auto;
+    border: 1.5px solid #091844;
+    border-radius: 16px;
+    padding: 24px 28px;
+    text-align: center;
+    background-color: #ffffff;
+  }
+
+  .progep-card-feedback h3 {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #091844;
+  }
+
+  .progep-card-feedback a {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #091844; /* Mesma cor dos títulos e botões */
+    text-decoration: none;
+    padding: 4px 8px;
+    border-bottom: 1.5px solid transparent;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .progep-card-feedback a:hover {
+    border-bottom-color: #091844;
+    opacity: 0.85;
+  }
+
+  /* Responsividade para celulares */
+  @media (max-width: 480px) {
+    .progep-card-vagas {
+      padding: 32px 20px;
+    }
+
+    .progep-card-vagas h2 {
+      font-size: 23px;
+    }
+
+    .progep-btn-group {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .progep-btn {
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+</style></p>
+<div class="progep-wrapper"><!-- Primeiro Bloco -->
+<section class="progep-card-vagas">
+<h2>Não encontrou a vaga que procurava?</h2>
+<p><strong>Novas oportunidades em breve.</strong> Fique atenta(o) aos canais da Progep.</p>
+<div class="progep-btn-group"><a class="progep-btn" href="#">Conexão no Instagram</a> <a class="progep-btn" href="#">Site Progep</a></div>
+</section>
+<!-- Segundo Bloco -->
+<section class="progep-card-feedback">
+<h3>Como podemos melhorar?</h3>
+<a href="#">Responda agora nossa pesquisa de experiência sobre o Mural.</a></section>
+</div>

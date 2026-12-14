@@ -8,11 +8,12 @@ Este diretório reúne os códigos HTML/CSS/JS autocontidos utilizados nas pági
 
 ## Arquivos Principais
 
+- `codigo-completo-vagas-corrigido.txt` / `codigo-completo-vagas-corrigido.html`: código completo dos cards das vagas (filtros por unidade/tipo, cards das oportunidades e blocos `.progep-wrapper`).
 - `timeline-fases-novo.txt`: código isolado da timeline do edital vigente.
-- `codigo-completo-timeline.txt`: código completo da página pós-inscrições (aviso de status + timeline + botão flutuante do WhatsApp + blocos `.progep-wrapper`).
+- `codigo-completo-timeline.txt` / `codigo-completo-timeline.html`: código completo da página pós-inscrições (aviso de status + timeline + botão flutuante do WhatsApp + blocos `.progep-wrapper`).
 - `bolinha-sem vagas.html`: modelo do bloco de aviso de status (`Sem Vagas Abertas` / `Inscrições Encerradas`).
 
-Sempre que a timeline for alterada, manter `timeline-fases-novo.txt` e o bloco correspondente em `codigo-completo-timeline.txt` sincronizados.
+Sempre que a timeline for alterada, manter `timeline-fases-novo.txt` e o bloco correspondente em `codigo-completo-timeline.txt` / `codigo-completo-timeline.html` sincronizados. Sempre que os cards das vagas forem alterados, manter `codigo-completo-vagas-corrigido.txt` e `codigo-completo-vagas-corrigido.html` sincronizados.
 
 ## Regras da Timeline
 
