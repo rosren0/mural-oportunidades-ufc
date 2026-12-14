@@ -1,0 +1,6 @@
+# Ignora todos os arquivos por padrão
+*
+
+# Versiona apenas a configuração do Git e o código completo da página
+!.gitignore
+!codigo-completo-timeline.txt
