@@ -1,0 +1,596 @@
+<style>
+
+.piscar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .bolinha {
+            width: 22px;
+            height: 22px;
+            background-color: #ef4444;
+            border-radius: 20%;
+            border: 2px solid #f67979;
+            animation: inhaleExhale 2.6s ease-in-out infinite;
+        }
+
+        @keyframes inhaleExhale {
+            0%, 100% {
+                transform: scale(0.88);
+                opacity: 0.78;
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.25);
+            }
+            50% {
+                transform: scale(1.06);
+                opacity: 1;
+                box-shadow: 0 0 10px 2px rgba(239, 68, 68, 0.35);
+            }
+        }
+
+.center{
+display: flex;
+align-items: center;
+justify-content:center;
+}
+.status-vagas{
+display: flex;
+align-items: center;
+justify-content: center;
+gap:1rem;
+background: #f6f6fb;
+padding: 1rem 2rem;
+margin-top:2rem;
+border-radius: 12px;
+}
+
+.vagas {
+margin: 0;
+font-size: 1.5rem;
+line-height: 1.2;
+text-align:center;
+color: #dc2626;
+max-width: 350px;
+}
+
+</style>
+
+<div class="center">
+<div class="status-vagas">
+<div class="vagas">
+Inscrições Encerradas
+</div>
+<div class="piscar">
+            <div class="bolinha"></div>
+
+        </div>
+
+ 
+   
+</div>
+</div>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+<style>
+  .timeline {
+    max-width: 540px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+  }
+
+  .timeline-title {
+    font-weight: 700;
+    font-size: 1.75rem;
+    color: #031247;
+    margin: 0 0 2rem 0.5rem;
+    animation: fadeInUp 0.5s ease both;
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.25rem;
+    border-radius: 12px;
+    margin-bottom: 0.25rem;
+    position: relative;
+    min-height: 70px;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+    animation: fadeInUp 0.5s ease both;
+  }
+
+  .timeline-item:hover {
+    background-color: #f4f4fc;
+    transform: translateX(6px);
+    box-shadow: 0 2px 12px rgba(3, 18, 71, 0.06);
+  }
+
+  .timeline-item-disabled {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.25rem;
+    border-radius: 12px;
+    margin-bottom: 0.25rem;
+    position: relative;
+    min-height: 70px;
+    color: #bbb;
+    animation: fadeInUp 0.5s ease both;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .timeline-item-disabled:hover {
+    background-color: #fafafa;
+    transform: translateX(4px);
+  }
+
+  .timeline-date {
+    width: 110px;
+    flex-shrink: 0;
+    color: #666;
+    font-size: 1.1rem;
+    line-height: 1.35rem;
+    padding-top: 6px;
+    font-weight: 500;
+  }
+
+  .timeline-date-disabled {
+    width: 110px;
+    flex-shrink: 0;
+    color: #ccc;
+    font-size: 1.1rem;
+    line-height: 1.35rem;
+    padding-top: 6px;
+    font-weight: 500;
+  }
+
+  .timeline-content {
+    flex-grow: 1;
+  }
+
+  .timeline-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-top: 2px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .timeline-item:hover .timeline-icon {
+    transform: scale(1.12);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  }
+
+  .timeline-icon i {
+    transition: transform 0.3s ease;
+  }
+
+  .timeline-item:hover .timeline-icon i {
+    transform: scale(1.1);
+  }
+
+  .phase-title {
+    font-weight: 600;
+    color: #031247;
+    font-size: 1.4rem;
+    line-height: 1.35;
+  }
+
+  .phase-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .phase-title a:hover {
+    color: #3a5fcd;
+  }
+
+  .phase-sub {
+    font-size: 1.1rem;
+    color: #888;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .phase-title-disabled {
+    font-weight: 600;
+    color: #ccc;
+    font-size: 1.4rem;
+    line-height: 1.35;
+    transition: color 0.3s ease;
+  }
+
+  .phase-title-disabled a {
+    color: inherit;
+    text-decoration: none;
+    pointer-events: none;
+    cursor: default;
+  }
+
+  .timeline-item-disabled:hover .phase-title-disabled {
+    color: #bbb;
+  }
+
+  /* Linha da timeline */
+  .timeline-line {
+    position: absolute;
+    left: 108px;
+    top: 50px;
+    bottom: -0.25rem;
+    width: 2px;
+    background: linear-gradient(to bottom, #d0d0e0, #e8e8f0);
+    border-radius: 1px;
+    transform-origin: top;
+    animation: drawLine 0.8s ease both;
+  }
+
+  .timeline-item:last-child .timeline-line,
+  .timeline-item-disabled:last-child .timeline-line {
+    display: none;
+  }
+
+  /* --- Animações --- */
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes drawLine {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+</style>
+
+<div class="timeline">
+  <h2 class="timeline-title">Cronograma do Edital 07/2026</h2>
+
+  <!-- 10/12 - Divulgação das inscrições deferidas -->
+  <div class="timeline-step timeline-item-disabled" data-start-date="2026-12-10" data-active-color="#0284c7" style="animation-delay: 0.00s;">
+    <div class="timeline-date-disabled">10/12/2026</div>
+    <div class="timeline-icon" style="background:#fafafa; box-shadow: 0 1px 4px rgba(0,0,0,0.04);">
+      <i class="fas fa-bullhorn" style="color:#d4d4d8;"></i>
+    </div>
+    <div class="timeline-content">
+      <div class="phase-title-disabled"><a href="https://muraldeoportunidades.ufc.br/pt/edital-07-2026/" target="_blank" rel="noopener">Divulgação das inscrições deferidas</a></div>
+    </div>
+    <div class="timeline-line"></div>
+  </div>
+
+  <!-- 11/12 - Recursos contra o indeferimento de inscrição -->
+  <div class="timeline-step timeline-item-disabled" data-start-date="2026-12-11" data-active-color="#ea580c" style="animation-delay: 0.06s;">
+    <div class="timeline-date-disabled">11/12/2026</div>
+    <div class="timeline-icon" style="background:#fafafa; box-shadow: 0 1px 4px rgba(0,0,0,0.04);">
+      <i class="fas fa-exclamation-circle" style="color:#d4d4d8;"></i>
+    </div>
+    <div class="timeline-content">
+      <div class="phase-title-disabled">Recursos contra o indeferimento de inscrição</div>
+      <div class="phase-sub" style="color:#d4d4d4;">Das 8h às 17h</div>
+    </div>
+    <div class="timeline-line"></div>
+  </div>
+
+  <!-- 16/12 - Divulgação das respostas aos recursos sobre inscrições, da relação final de inscritos e do resultado preliminar -->
+  <div class="timeline-step timeline-item-disabled" data-start-date="2026-12-16" data-active-color="#0284c7" style="animation-delay: 0.12s;">
+    <div class="timeline-date-disabled">16/12/2026</div>
+    <div class="timeline-icon" style="background:#fafafa; box-shadow: 0 1px 4px rgba(0,0,0,0.04);">
+      <i class="fas fa-file-alt" style="color:#d4d4d8;"></i>
+    </div>
+    <div class="timeline-content">
+      <div class="phase-title-disabled"><a href="https://muraldeoportunidades.ufc.br/pt/edital-07-2026/" target="_blank" rel="noopener">Divulgação das respostas aos recursos sobre inscrições, da relação final de inscritos e do resultado preliminar</a></div>
+    </div>
+    <div class="timeline-line"></div>
+  </div>
+
+  <!-- 17/12 - Recursos contra o resultado preliminar -->
+  <div class="timeline-step timeline-item-disabled" data-start-date="2026-12-17" data-active-color="#e11d48" style="animation-delay: 0.18s;">
+    <div class="timeline-date-disabled">17/12/2026</div>
+    <div class="timeline-icon" style="background:#fafafa; box-shadow: 0 1px 4px rgba(0,0,0,0.04);">
+      <i class="fas fa-exclamation-circle" style="color:#d4d4d8;"></i>
+    </div>
+    <div class="timeline-content">
+      <div class="phase-title-disabled">Recursos contra o resultado preliminar</div>
+      <div class="phase-sub" style="color:#d4d4d4;">Das 8h às 17h</div>
+    </div>
+    <div class="timeline-line"></div>
+  </div>
+
+  <!-- 22/12 - Publicação do resultado final -->
+  <div class="timeline-step timeline-item-disabled" data-start-date="2026-12-22" data-active-color="#16a34a" style="animation-delay: 0.24s;">
+    <div class="timeline-date-disabled">22/12/2026</div>
+    <div class="timeline-icon" style="background:#fafafa; box-shadow: 0 1px 4px rgba(0,0,0,0.04);">
+      <i class="fas fa-flag-checkered" style="color:#d4d4d8;"></i>
+    </div>
+    <div class="timeline-content">
+      <div class="phase-title-disabled"><a href="https://muraldeoportunidades.ufc.br/pt/edital-07-2026/" target="_blank" rel="noopener">Publicação do resultado final</a></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    function getTodayStr() {
+      try {
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'America/Fortaleza',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).format(new Date());
+      } catch (e) {
+        var now = new Date();
+        var year = now.getFullYear();
+        var month = String(now.getMonth() + 1).padStart(2, '0');
+        var day = String(now.getDate()).padStart(2, '0');
+        return year + '-' + month + '-' + day;
+      }
+    }
+    function autoActivateTimeline() {
+      var todayStr = getTodayStr();
+      var todayNum = Number(todayStr.replace(/-/g, ''));
+      var items = document.querySelectorAll('.timeline-step[data-start-date]');
+      items.forEach(function (item) {
+        var startDate = item.getAttribute('data-start-date');
+        if (!startDate) return;
+        var startNum = Number(startDate.replace(/-/g, ''));
+        var diff = todayNum - startNum;
+        if (isNaN(diff) || Math.sign(diff) === -1) return;
+        var activeColor = item.getAttribute('data-active-color') || '#0284c7';
+        item.classList.remove('timeline-item-disabled');
+        item.classList.add('timeline-item');
+        var dateEl = item.querySelector('.timeline-date-disabled');
+        if (dateEl) {
+          dateEl.classList.remove('timeline-date-disabled');
+          dateEl.classList.add('timeline-date');
+        }
+        var titleEl = item.querySelector('.phase-title-disabled');
+        if (titleEl) {
+          titleEl.classList.remove('phase-title-disabled');
+          titleEl.classList.add('phase-title');
+        }
+        var iconContainer = item.querySelector('.timeline-icon');
+        if (iconContainer) {
+          iconContainer.removeAttribute('style');
+          var icon = iconContainer.querySelector('i');
+          if (icon) {
+            icon.style.color = activeColor;
+          }
+        }
+        var subEl = item.querySelector('.phase-sub');
+        if (subEl) {
+          subEl.removeAttribute('style');
+        }
+        var lineEl = item.querySelector('.timeline-line');
+        var delay = item.style.animationDelay;
+        if (lineEl && delay) {
+          lineEl.style.animationDelay = delay;
+        }
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', autoActivateTimeline);
+    } else {
+      autoActivateTimeline();
+    }
+  })();
+</script>
+
+<style>
+    .floating-button {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      background-color: #25d366;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      z-index: 1000;
+      transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+      /* Animação de entrada: bounce + fade in */
+      animation: entrar 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+                 pulsar 2.5s ease-in-out 0.6s infinite;
+    }
+
+    .floating-button:hover {
+      background-color: #1dbb58;
+      transform: scale(1.15);
+      animation-play-state: paused; /* pausa o pulse durante o hover */
+    }
+
+    /* Ícone do botão */
+    .floating-button img {
+      width: 35px;
+      height: 35px;
+    }
+
+    /* Entrada com bounce */
+    @keyframes entrar {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.15);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Pulse sutil para chamar atenção no idle */
+    @keyframes pulsar {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+      }
+      50% {
+        transform: scale(1.08);
+        box-shadow: 0px 4px 16px rgba(37, 211, 102, 0.45);
+      }
+    }
+  </style>
+<!-- Botão flutuante -->
+<a class="floating-button" title="Fale com a Central" href="https://wa.me/558533667877/" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="Ícone do WhatsApp"></a>
+<style>
+  .progep-wrapper {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 820px;
+    margin: 40px auto;
+    padding: 0 20px;
+    color: #091844;
+    box-sizing: border-box;
+  }
+
+  /* Bloco 1: Card Cinza */
+  .progep-card-vagas {
+    background-color: #f6f7f9;
+    border-radius: 16px;
+    padding: 44px 28px;
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .progep-card-vagas h2 {
+    margin: 0 0 12px 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #091844;
+    letter-spacing: -0.02em;
+  }
+
+  .progep-card-vagas p {
+    margin: 0 0 32px 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #1e293b;
+  }
+
+  .progep-card-vagas p strong {
+    color: #091844;
+    font-weight: 700;
+  }
+
+  /* Espaçamento e alinhamento dos botões */
+  .progep-btn-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px; /* Espaçamento confortável entre os botões */
+    flex-wrap: wrap;
+  }
+
+  .progep-btn {
+    display: inline-block;
+    background-color: #091844;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px 26px;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .progep-btn:hover {
+    background-color: #13296b;
+    transform: translateY(-1px);
+  }
+
+  /* Bloco 2: Card com Borda */
+  .progep-card-feedback {
+    max-width: 600px;
+    margin: 0 auto;
+    border: 1.5px solid #091844;
+    border-radius: 16px;
+    padding: 24px 28px;
+    text-align: center;
+    background-color: #ffffff;
+  }
+
+  .progep-card-feedback h3 {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #091844;
+  }
+
+  .progep-card-feedback a {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #091844; /* Mesma cor dos títulos e botões */
+    text-decoration: none;
+    padding: 4px 8px;
+    border-bottom: 1.5px solid transparent;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .progep-card-feedback a:hover {
+    border-bottom-color: #091844;
+    opacity: 0.85;
+  }
+
+  /* Responsividade para celulares */
+  @media (max-width: 480px) {
+    .progep-card-vagas {
+      padding: 32px 20px;
+    }
+
+    .progep-card-vagas h2 {
+      font-size: 23px;
+    }
+
+    .progep-btn-group {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .progep-btn {
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+</style>
+<div class="progep-wrapper"><!-- Primeiro Bloco -->
+<section class="progep-card-vagas">
+<h2>Não encontrou a vaga que procurava?</h2>
+<p><strong>Novas oportunidades em breve.</strong> Fique atenta(o) aos canais da Progep.</p>
+<div class="progep-btn-group"><a class="progep-btn" href="https://instagram.com/conexaoprogepufc" target="_blank" rel="noopener">Conexão no Instagram</a> <a class="progep-btn" href="https://progep.ufc.br" target="_blank" rel="noopener">Site Progep</a></div>
+</section>
+<!-- Segundo Bloco -->
+<section class="progep-card-feedback">
+<h3>Como podemos melhorar?</h3>
+<a href="https://forms.gle/ZFjFUbY74QCHMxRNA" target="_blank" rel="noopener">Responda agora nossa pesquisa de experiência sobre o Mural.</a></section>
+</div>

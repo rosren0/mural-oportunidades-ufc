@@ -1,6 +1,8 @@
 # Ignora todos os arquivos por padrão
 *
 
-# Versiona apenas a configuração do Git e o código completo da página
+# Versiona apenas a configuração do Git, regras e código completo da página
 !.gitignore
+!RULES.md
 !codigo-completo-timeline.txt
+!codigo-completo-timeline.html
